@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse Forge Frontend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="texture-grid" aria-hidden="true"></div>
+
+  <main class="shell">
+    <section id="auth-panel" class="auth-panel show">
+      <div class="brand-block">
+        <p class="brand-kicker">Pulse Forge</p>
+        <h1>Academia + Chat em uma unica interface</h1>
+        <p class="brand-text">
+          Entrou, entendeu e usou. Este painel mostra treinos, sessoes, metricas e conversa entre aluno e coach.
+        </p>
+      </div>
+
+      <div class="auth-card">
+        <div class="mode-switch">
+          <button id="mode-login" class="mode-btn active" type="button">Entrar</button>
+          <button id="mode-register" class="mode-btn" type="button">Cadastrar</button>
+        </div>
+
+        <form id="auth-form" class="auth-form">
+          <label id="name-group" class="input-group hidden">
+            <span>Nome</span>
+            <input id="name-input" type="text" placeholder="Seu nome" minlength="2" maxlength="255" />
+          </label>
+
+          <label class="input-group">
+            <span>Email</span>
+            <input id="email-input" type="email" placeholder="voce@exemplo.com" required />
+          </label>
+
+          <label class="input-group">
+            <span>Senha</span>
+            <input id="password-input" type="password" placeholder="********" minlength="8" maxlength="128" required />
+          </label>
+
+          <button id="auth-submit" class="btn btn-primary" type="submit">Entrar</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="workspace" class="workspace hidden">
+      <aside class="sidebar">
+        <header class="sidebar-header">
+          <div>
+            <p class="brand-kicker">Pulse Forge</p>
+            <h2>Painel da Academia</h2>
+          </div>
+          <button id="logout-btn" class="btn btn-ghost" type="button">Sair</button>
+        </header>
+
+        <div class="mode-switch app-switch">
+          <button id="tab-dashboard" class="mode-btn active" type="button">Painel</button>
+          <button id="tab-chat" class="mode-btn" type="button">Chat</button>
+        </div>
+
+        <div id="profile-chip" class="profile-chip"></div>
+
+        <section class="mini-guide">
+          <h3>Como usar</h3>
+          <ol>
+            <li>Veja seu resumo no Painel.</li>
+            <li>Use acao rapida para registrar dado.</li>
+            <li>Abra o Chat para falar com a equipe.</li>
+          </ol>
+        </section>
+
+        <section id="quick-action-card" class="quick-action"></section>
+      </aside>
+
+      <section class="main-stage">
+        <section id="dashboard-view" class="dashboard-view">
+          <header class="dash-header">
+            <div>
+              <p class="brand-kicker">Resumo</p>
+              <h3 id="dashboard-title">Seu panorama</h3>
+            </div>
+            <button id="refresh-dashboard-btn" class="btn btn-ghost" type="button">Atualizar</button>
+          </header>
+
+          <div id="kpi-grid" class="kpi-grid"></div>
+          <div id="dashboard-sections" class="dash-sections"></div>
+        </section>
+
+        <section id="chat-layout" class="chat-layout hidden">
+          <aside class="chat-sidebar">
+            <div class="panel-head">
+              <h3>Contatos</h3>
+              <button id="refresh-contacts-btn" class="btn-link" type="button">Atualizar</button>
+            </div>
+            <input id="contact-filter" class="filter-input" type="search" placeholder="Filtrar contato..." />
+            <div id="contacts-list" class="stack-list"></div>
+
+            <div class="panel-head">
+              <h3>Conversas</h3>
+              <button id="refresh-threads-btn" class="btn-link" type="button">Atualizar</button>
+            </div>
+            <div id="threads-list" class="stack-list"></div>
+          </aside>
+
+          <section class="chat-stage">
+            <div id="empty-chat" class="empty-chat">
+              <p class="empty-kicker">Sem conversa aberta</p>
+              <h3>Escolha um contato para iniciar</h3>
+              <p>As mensagens atualizam automaticamente.</p>
+            </div>
+
+            <div id="chat-view" class="chat-view hidden">
+              <header id="active-thread-header" class="chat-header"></header>
+              <div id="messages-list" class="messages-list"></div>
+              <form id="composer-form" class="composer-form">
+                <textarea id="message-input" rows="2" maxlength="3000" placeholder="Escreva uma mensagem..."></textarea>
+                <button id="send-btn" class="btn btn-primary" type="submit">Enviar</button>
+              </form>
+            </div>
+          </section>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <section id="toast-stack" class="toast-stack"></section>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
+
